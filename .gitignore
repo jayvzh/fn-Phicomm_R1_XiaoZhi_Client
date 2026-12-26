@@ -1,6 +1,18 @@
 # 构建产物 / 安装包：不进仓库（发布时作为 GitHub Release 附件）
 /apps/
 
+# 本地发布暂存：原始发布包、解压目录、FPK 与校验文件均不进仓库
+/releases/
+
+# fnOS 空壳：保留生成器与 apps/ 打包工程，只排除 FPK、校验等构建产物
+/fnos-webshell/dist/
+*.fpk
+*.fpk.sha256
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
 # 构建中间产物（各构建脚本每次重建）
 04-build-scripts/device/out_*/
 04-build-scripts/device/classes_*/

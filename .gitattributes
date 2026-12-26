@@ -17,9 +17,12 @@
 *.pro   text eol=lf
 *.json  text eol=lf
 *.conf  text eol=lf
+# fnOS 打包工程中的 manifest、UI config、wizard 和 cmd 脚本没有通用扩展名，统一 LF
+fnos-webshell/apps/** text eol=lf
 
 # 二进制：禁止做任何行尾转换
 *.apk binary
+*.png binary
 *.so  binary
 *.jar binary
 *.jks binary

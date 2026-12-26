@@ -1,0 +1,12 @@
+appname=r1shell
+version=1.0.2
+display_name=R1控制台
+desc=斐讯R1小智客户端 Web 控制台入口（Lucky 反代）
+source=thirdparty
+maintainer=fnos-webshell
+platform=all
+desktop_uidir=ui
+desktop_applaunchname=r1shell.main
+disable_authorization_path=true
+os_min_version=1.1.8
+changelog=1.0.2 明确非本机服务需先配置反向代理

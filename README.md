@@ -1,4 +1,64 @@
-# Phicomm R1 专用小智 —— V2.0.8 发布说明
+# 斐讯 R1 小智控制台 · fnOS 桌面空壳
+
+> 本 Fork 基于 [shj4588/Phicomm_R1_XiaoZhi_Client](https://github.com/shj4588/Phicomm_R1_XiaoZhi_Client)，
+> 专门制作可在飞牛 fnOS 桌面窗口中打开 R1 Web 控制台的 FPK 空壳应用。
+> 上游 APK、源码和逆向资料继续保留，便于对照与同步。
+
+## 直接使用
+
+1. 先在 NAS 上配置反向代理，把 R1 的 `http://<音箱IP>:8080` 转发到 fnOS 本机端口。
+   例如用 Lucky 监听 `8501`，再转发到 `192.168.1.33:8080`。
+   - 控制台服务就在 fnOS 本机时，可直接填它的端口；R1 位于其他设备时，必须先完成此类转发。
+2. 在 [Releases](https://github.com/jayvzh/fn-Phicomm_R1_XiaoZhi_Client/releases) 下载
+   `r1shell-*-fnos-all.fpk`，在 fnOS 应用中心选择“手动安装”。
+3. 安装向导中填写 **fnOS 本机的反代监听端口**（上例为 `8501`），安装后打开桌面的“R1控制台”。
+
+端口可在应用设置中修改。空壳只保存并打开 `http://<fnOS主机>:<端口>/`，
+**不监听该端口、不提供反向代理，也不会与 Lucky 抢端口**。
+
+> 这是浏览器直接加载的 iframe 端口入口，不是 fnOS 统一网关代理。
+> 外网或飞牛远程访问是否可用取决于网络与反代配置；暴露到公网前，请在 Lucky/反代侧配置 TLS、访问控制和认证。
+
+## 目录与构建
+
+| 路径 | 说明 |
+|---|---|
+| `fnos-webshell/new_app.py` | 通用空壳生成器：应用名、标题、图标、默认端口、版本等 |
+| `fnos-webshell/apps/r1shell/` | R1 控制台的 FPK 打包工程：manifest、向导、生命周期脚本和图标 |
+| `fnos-webshell/dist/` | 本地 FPK 构建输出，已加入 `.gitignore` |
+| `releases/` | 本地 Release 暂存目录，已整体忽略；FPK、校验文件和原始发布包从这里上传，不提交 Git |
+
+构建仓库中现有的 R1 工程（在 Linux/WSL 中，将 `/path/to/fpk.py` 换成实际路径）：
+
+```bash
+python3 /path/to/fpk.py doctor --project "$PWD/fnos-webshell/apps/r1shell"
+python3 /path/to/fpk.py build \
+  --project "$PWD/fnos-webshell/apps/r1shell" \
+  --out "$PWD/fnos-webshell/dist"
+```
+
+如果要从零重建 R1 工程，先备份或移走现有的 `fnos-webshell/apps/r1shell`，再运行：
+
+```powershell
+python fnos-webshell/new_app.py `
+  --appname r1shell --version 1.0.2 --title "R1控制台" `
+  --port 8501 --preset orange --build
+```
+
+生成另一个可并存安装的空壳（使用不同 `--appname`）：
+
+```powershell
+python fnos-webshell/new_app.py `
+  --appname ha --title "HA面板" --port 8123 `
+  --preset green --build
+```
+
+`--build` 需要 Linux/WSL 中有可用的 `fpk.py` 和 fnpack；可用 `--fpk-tool`
+或环境变量 `FPK_PY` 指定 `fpk.py` 路径。只生成工程时不加 `--build`。
+
+---
+
+# 上游发布说明：Phicomm R1 专用小智 —— V2.0.8
 
 [![license: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-2f6f4e)](LICENSE)
 [![usage: personal / noncommercial](https://img.shields.io/badge/usage-personal%20%2F%20noncommercial-555)](NOTICE.md)

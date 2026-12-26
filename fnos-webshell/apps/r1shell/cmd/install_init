@@ -1,0 +1,14 @@
+#!/bin/bash
+# 安装前只读校验端口（不创建任何目录）
+if [ -n "${wizard_app_port:-}" ]; then
+  case "$wizard_app_port" in
+    ''|*[!0-9]*)
+      echo "端口必须是数字: $wizard_app_port" > "${TRIM_TEMP_LOGFILE:-/dev/null}"
+      exit 1 ;;
+  esac
+  if [ "$wizard_app_port" -lt 1 ] || [ "$wizard_app_port" -gt 65535 ]; then
+    echo "端口范围应为 1-65535: $wizard_app_port" > "${TRIM_TEMP_LOGFILE:-/dev/null}"
+    exit 1
+  fi
+fi
+exit 0
